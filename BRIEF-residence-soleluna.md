@@ -1,4 +1,4 @@
-# Residence Sole e Luna: brief di progetto per Claude Code / Cursor
+# Residence Soleluna: brief di progetto per Claude Code / Cursor
 
 Documento operativo, aggiornato al 22/11/2026. Va messo nella root del repo (consigliato anche come `CLAUDE.md` o `.cursor/rules`) insieme a `docs/`.
 

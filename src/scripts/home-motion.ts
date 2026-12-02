@@ -137,6 +137,74 @@ export function initHomeMotion() {
     };
   });
 
+  // Telefono: niente pin né ritiro della foto. Ingresso (zoom e titolo che sale), foto che scorre più piano del testo,
+  // titolo che sfuma, bordi che si arrotondano, e ogni capitolo del reel con foto in parallax e testo che sale.
+  mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+    if (opening) {
+      const frame = opening.querySelector<HTMLElement>('[data-shrink-frame]');
+      const img = frame?.querySelector<HTMLElement>('img');
+      const title = opening.querySelector<HTMLElement>('[data-opening-title]');
+      const intro = opening.querySelector<HTMLElement>('[data-intro]');
+      const span = () => `+=${Math.round(window.innerHeight * 0.85)}`;
+      const scrub = { trigger: opening, start: 'top top', end: span, scrub: true, invalidateOnRefresh: true };
+
+      if (img) {
+        gsap.fromTo(img, { scale: 1.32 }, { scale: 1.15, duration: 2.4, ease: 'expo.out' });
+        gsap.fromTo(img, { yPercent: 0 }, { yPercent: 7, ease: 'none', scrollTrigger: scrub, overwrite: 'auto' });
+      }
+      if (title) {
+        const [kicker, word, cue] = Array.from(title.children) as HTMLElement[];
+        gsap.from([kicker, word], { y: 40, autoAlpha: 0, duration: 1.2, stagger: 0.14, delay: 0.3, ease: 'expo.out' });
+        if (cue) gsap.from(cue, { autoAlpha: 0, duration: 1, delay: 1.1 });
+        gsap.to(title, { y: -70, autoAlpha: 0, ease: 'none', scrollTrigger: { ...scrub, end: () => `+=${Math.round(window.innerHeight * 0.5)}` } });
+      }
+      if (frame) {
+        gsap.fromTo(
+          frame,
+          { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)' },
+          { clipPath: 'inset(0% 7% 0% 7% round 0px 0px 48px 48px)', ease: 'none', scrollTrigger: scrub },
+        );
+      }
+      if (intro) {
+        gsap.from(Array.from(intro.children), {
+          y: 36,
+          autoAlpha: 0,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: intro, start: 'top 88%', once: true },
+        });
+      }
+    }
+
+    if (reel) {
+      gsap.utils.toArray<HTMLElement>('[data-reel-photo]', reel).forEach((photo) => {
+        const img = photo.querySelector<HTMLElement>(':scope > img');
+        const copy = photo.querySelector<HTMLElement>('.reel-copy');
+        if (img) {
+          gsap.set(img, { scale: 1.14 });
+          gsap.fromTo(
+            img,
+            { yPercent: -5 },
+            { yPercent: 5, ease: 'none', scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: true } },
+          );
+        }
+        if (copy) {
+          gsap.from(Array.from(copy.children), {
+            y: 44,
+            autoAlpha: 0,
+            duration: 0.9,
+            stagger: 0.1,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: photo, start: 'top 55%', once: true },
+          });
+        }
+      });
+    }
+
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  });
+
   cleanup = () => mm.revert();
 }
 

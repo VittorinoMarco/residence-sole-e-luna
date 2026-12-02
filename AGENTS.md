@@ -1,4 +1,4 @@
-# AGENTS.md: Residence Sole e Luna
+# AGENTS.md: Residence Soleluna
 
 Istruzioni per qualsiasi agente (Claude Code, Codex, Cursor) e per le persone. Rispondi sempre in italiano.
 

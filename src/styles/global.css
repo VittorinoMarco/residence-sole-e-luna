@@ -604,10 +604,6 @@ a {
   line-height: 1;
 }
 
-.intro h1 .luna {
-  color: var(--sea);
-}
-
 
 .intro .kicker {
   margin-bottom: 16px;
@@ -3241,4 +3237,46 @@ a {
 .night-copy .actions {
   margin-top: 12px;
   justify-content: center;
+}
+
+/* ———— Telefono: servizi in righe leggere, senza riquadri ———— */
+
+@media (max-width: 767px) {
+  .services-grid {
+    gap: 0;
+  }
+
+  .service-card {
+    grid-template-columns: 48px 1fr;
+    column-gap: 20px;
+    row-gap: 6px;
+    padding: 28px 0;
+    border-radius: 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+  }
+
+  .service-card .icon {
+    grid-row: 1 / span 3;
+    width: 44px;
+    height: 44px;
+    margin: 2px 0 0;
+  }
+
+  .service-card h3 {
+    font-size: 26px;
+  }
+
+  .service-card .more {
+    margin-top: 8px;
+  }
+
+  .services-head {
+    margin-bottom: 28px;
+  }
+
+  /* Fascia «Case vacanze»: velo più deciso, per leggere il testo sulla foto. */
+  .expand-frame::after {
+    background: linear-gradient(rgba(0, 25, 76, 0.5), rgba(0, 25, 76, 0.72));
+  }
 }

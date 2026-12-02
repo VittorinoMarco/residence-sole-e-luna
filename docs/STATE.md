@@ -1,4 +1,4 @@
-# STATO: Residence Sole e Luna
+# STATO: Residence Soleluna
 
 Aggiornare solo le righe che cambiano. Log in fondo.
 
@@ -53,3 +53,6 @@ nessuno
 - 2026-11-28 (4): logo del cliente senza sfondo: ricavato dal JPEG del PDF in due versioni trasparenti (`logo-soleluna.webp` a colori, `logo-soleluna-chiaro.webp` con scritta bianca), quadrato sole/luna intatto. Header: versione chiara sopra le foto e sul menu scuro, a colori quando l'header è pieno; tolta la targa. Piscina di sera rifatta: titolo con testo vero (animazione, bagno di mezzanotte), foto grande con parallax e carosello di 4 foto con frecce, al posto della griglia di 6. Build e `test:links` ok.
 - 2026-11-28 (5): piscina di sera semplificata (carosello e foto grande non piacevano): una sola foto serale a tutta larghezza con velo scuro, titolo grande, due righe vere e un pulsante verso l'animazione. Build e `test:links` ok, 390 px senza overflow.
 - 2026-12-02: logo, foto piscina, apertura «Soleluna» e pagina piscina pubblicati sull'anteprima Hostinger. Dominio del cliente e posta non toccati.
+- 2026-12-02: «Soleluna» sempre attaccato: il titolo della home era in due colori (Sole scuro, luna blu) e sembrava staccato, ora è una sola parola di un solo colore. Controllato nell'HTML costruito: nessun «Sole» o «Luna» separato nel sito. Titoli dei documenti corretti. Resta staccato solo il quadrato del logo del cliente (SOLE / LUNA su due righe), che è il suo marchio.
+- 2026-12-02 (2): animazioni anche da telefono (prima solo da 768px). Home: ingresso con zoom della foto e titolo che sale, foto che scorre piano e si arrotonda ai lati/sotto mentre si scorre, titolo che sfuma, intro che entra a scaglioni. Reel dei capitoli: foto in parallax e testo che sale. Fascia «Case vacanze» che si apre a riquadro arrotondato, hero interne con parallax, gruppo foto con scarto ridotto, parallax leggero sulle maschere. Servizi su telefono in righe con linee sottili e icona a sinistra, senza riquadri bianchi (più corte). Velo più scuro sulla fascia «Case vacanze». Solo transform, opacity e clip-path; spento con reduced-motion. Build e `test:links` ok, nessun overflow a 320 px su 7 pagine, desktop invariato.
+- 2026-12-02 (3): titolo unico «Soleluna» e animazioni da telefono pubblicati sull'anteprima Hostinger. Dominio del cliente e posta non toccati.
