@@ -22,8 +22,8 @@ const path = paths.pool;
       { href: paths.services, label: 'Servizi' },
       { label: 'Piscina' },
     ]}
-    photo={photos.giorno}
-    focus="50% 60%"
+    photo={photos.lato}
+    focus="50% 55%"
   />
 
   <section class="section">
@@ -41,19 +41,38 @@ const path = paths.pool;
         </p>
       </div>
       <div class="mask mask-soft reveal">
-        <img src={photos.piscina.src} alt={photos.piscina.alt} loading="lazy" />
+        <img src={photos.verticale.src} alt={photos.verticale.alt} loading="lazy" />
       </div>
     </div>
   </section>
 
-  <section class="section section-ink" aria-labelledby="titolo-sera">
+  <section class="section" aria-labelledby="titolo-giorno">
     <div class="wrap">
       <header class="section-head reveal">
-        <h2 id="titolo-sera">La piscina di sera</h2>
+        <h2 id="titolo-giorno">La piscina di giorno</h2>
       </header>
-      <div class="gallery">
-        {nightPool.map((photo) => <img class="reveal" src={photo.src} alt={photo.alt} loading="lazy" />)}
+      <div class="gallery gallery-two">
+        <img class="reveal" src={photos.albero.src} alt={photos.albero.alt} loading="lazy" />
+        <img class="reveal" src={photos.bar.src} alt={photos.bar.alt} loading="lazy" />
       </div>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="titolo-sera">
+    <div class="mask night-bg">
+      <img src={nightPool[4].src} alt={nightPool[4].alt} loading="lazy" />
+    </div>
+    <div class="night-shade" aria-hidden="true"></div>
+    <div class="wrap night-copy reveal">
+      <p class="kicker">Dopo cena</p>
+      <h2 id="titolo-sera">La piscina di sera</h2>
+      <p>
+        L’animazione c’è tutti i giorni, per adulti e bambini. Una volta a settimana la piscina resta aperta per il
+        bagno di mezzanotte.
+      </p>
+      <p class="actions">
+        <a class="btn btn-light" href={`${paths.services}#animazione`}>L’animazione</a>
+      </p>
     </div>
   </section>
 

@@ -14,11 +14,8 @@ const hasHero = !/^\/blog\/.+/.test(current);
 <header class:list={['site-header', hasHero && 'is-clear']}>
   <div class="header-inner">
     <a class="logo" href="/" aria-label="Residence Soleluna, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="12.5" cy="12.5" r="7.5" fill="#F9C043"></circle>
-        <path d="M23.5 9.5a8 8 0 1 0 0 15.5 6.4 6.4 0 1 1 0-15.5z" fill="#1D65AC"></path>
-      </svg>
-      <span class="logo-name"><span>Residence</span><span>Soleluna</span></span>
+      <img class="logo-color" src="/logo-soleluna.webp" width="800" height="192" alt="Residence Soleluna" />
+      <img class="logo-light" src="/logo-soleluna-chiaro.webp" width="800" height="192" alt="" aria-hidden="true" />
     </a>
     <button
       class="nav-toggle"

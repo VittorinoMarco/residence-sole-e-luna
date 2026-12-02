@@ -84,6 +84,8 @@ export function initHomeMotion() {
           if (intro) {
             tl.to(intro, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'expo.out' }, 0.84);
           }
+          const title = opening.querySelector<HTMLElement>('[data-opening-title]');
+          if (title) tl.to(title, { autoAlpha: 0, y: -60, duration: 0.14, ease: 'power2.in' }, 0);
       }
     }
 
@@ -114,6 +116,9 @@ export function initHomeMotion() {
             refreshPriority: 1,
           },
         });
+
+        const hint = reel.querySelector<HTMLElement>('[data-reel-hint]');
+        if (hint) tl.to(hint, { autoAlpha: 0, duration: 0.3 }, 0.4);
 
         photos.slice(1).forEach((photo, index) => {
           const at = index + 1;

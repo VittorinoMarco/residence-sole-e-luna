@@ -55,6 +55,19 @@ export const homeIntro =
 const img = (src: string, alt: string) => ({ src, alt });
 
 export const photos = {
+  /** Foto nuove della piscina, arrivate dal cliente il 28/11. */
+  lato: img(
+    '/images/piscina-nuove/lato.jpg',
+    'Piscina del Residence Soleluna vista di lato, con lettini, ombrelloni blu e la palazzina azzurra',
+  ),
+  albero: img(
+    '/images/piscina-nuove/albero.jpg',
+    'Piscina del Residence Soleluna al mattino, con ombrelloni blu e bianchi e il golfo sullo sfondo',
+  ),
+  bar: img(
+    '/images/piscina-nuove/bar.jpg',
+    'Piscina vista dal gazebo del chiosco bar, con lettini e le palazzine azzurre',
+  ),
   golfo: img(
     '/images/golfo.jpg',
     'Piscina del Residence Soleluna, con gli appartamenti e il golfo di Policastro',
@@ -67,11 +80,11 @@ export const photos = {
     'Piscina e appartamenti del Residence Soleluna visti dall’alto, con i monti sullo sfondo',
   ),
   verticale: img(
-    '/images/piscina.jpg',
-    'Piscina del Residence Soleluna con ombrelloni blu, lettini e le palazzine sullo sfondo',
+    '/images/piscina-nuove/verticale.jpg',
+    'Piscina del Residence Soleluna con la palazzina azzurra, i lettini e gli ombrelloni',
   ),
   giorno: img(
-    '/images/piscina/promo-1.jpg',
+    '/images/piscina-nuove/albero.jpg',
     'Piscina del Residence Soleluna di giorno, con ombrelloni blu e lettini',
   ),
   facciata: img(
@@ -142,7 +155,7 @@ export const chapters = [
   {
     id: 'casa',
     word: 'Casa',
-    text: '36 appartamenti arredati, con terrazzo attrezzato, per famiglie, coppie e gruppi di amici.',
+    text: 'Appartamenti arredati, con terrazzo attrezzato, per famiglie, coppie e gruppi di amici.',
     href: paths.apartments,
     link: 'Gli appartamenti',
     photo: photos.golfo,
@@ -184,7 +197,7 @@ export const apartments = [
 ] as const;
 
 export const apartmentIntro =
-  'Gli appartamenti sono 36. Una parte è al piano rialzato, con terrazzo indipendente e area esterna pavimentata. Una parte è al primo piano, con terrazzo anteriore e posteriore. L’aria condizionata è nella zona soggiorno-cucina. Sono adatti a famiglie, coppie e gruppi di amici.';
+  'Una parte degli appartamenti è al piano rialzato, con terrazzo indipendente e area esterna pavimentata. Una parte è al primo piano, con terrazzo anteriore e posteriore. L’aria condizionata è nella zona soggiorno-cucina. Sono adatti a famiglie, coppie e gruppi di amici.';
 
 export const apartmentDetails = [
   {
@@ -301,7 +314,7 @@ export const maps = [
         name: 'Appartamenti',
         x: 46,
         y: 34,
-        text: '36 appartamenti: bilocali, trilocali e quadrilocali. Una parte è al piano rialzato, con terrazzo indipendente, una al primo piano, con terrazzo anteriore e posteriore.',
+        text: 'Bilocali, trilocali e quadrilocali. Una parte è al piano rialzato, con terrazzo indipendente, una al primo piano, con terrazzo anteriore e posteriore.',
         href: paths.apartments,
         link: 'Gli appartamenti',
       },
@@ -386,7 +399,7 @@ export const faq = [
   {
     tags: ['home', 'apartments'],
     q: 'Come sono gli appartamenti?',
-    a: 'Sono 36, tra bilocali, trilocali e quadrilocali da 2 a 8 letti. Hanno cucina, aria condizionata nel soggiorno e terrazzo attrezzato. Sono adatti a famiglie, coppie e gruppi di amici.',
+    a: 'Ci sono bilocali, trilocali e quadrilocali da 2 a 8 letti. Hanno cucina, aria condizionata nel soggiorno e terrazzo attrezzato. Sono adatti a famiglie, coppie e gruppi di amici.',
   },
   {
     tags: ['home', 'apartments', 'offers'],

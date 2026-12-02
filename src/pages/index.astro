@@ -37,12 +37,20 @@ const jsonLd = {
   <section class="opening" data-shrink>
     <div class="opening-sticky">
       <div class="shrink-frame" data-shrink-frame>
-        <img src={photos.golfo.src} alt={photos.golfo.alt} fetchpriority="high" />
+        <img src={photos.lato.src} alt={photos.lato.alt} fetchpriority="high" />
+      </div>
+      <div class="opening-title" data-opening-title aria-hidden="true">
+        <span class="opening-kicker">Residence a Praia a Mare</span>
+        <span class="opening-word">Soleluna</span>
+        <span class="scroll-cue">
+          Scorri
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l6 6 6-6" /></svg>
+        </span>
       </div>
       <div class="intro" data-intro>
         <p class="kicker">Residence a Praia a Mare</p>
         <h1>
-          <span class="sole">Sole</span> <span class="luna">Luna</span>
+          <span class="sole">Sole</span><span class="luna">luna</span>
         </h1>
         <p class="lede">{homeIntro}</p>
         <p class="actions">
@@ -80,7 +88,7 @@ const jsonLd = {
       <p class="kicker">Il residence</p>
       <h2 id="titolo-case" class="no-split">Case vacanze con piscina, sul golfo di Policastro</h2>
       <p class="lede">
-        Trentasei appartamenti arredati intorno alla piscina e al solarium, in una posizione tranquilla e panoramica.
+        Appartamenti arredati intorno alla piscina e al solarium, in una posizione tranquilla e panoramica.
         Il centro di Praia a Mare e la spiaggia sono a circa 1 km.
       </p>
       <p class="actions">
@@ -105,6 +113,10 @@ const jsonLd = {
         </article>
       ))
     }
+    <p class="reel-hint" data-reel-hint aria-hidden="true">
+      Continua a scorrere
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l6 6 6-6" /></svg>
+    </p>
     <div class="reel-words" data-reel-words aria-hidden="true">
       {chapters.map((chapter) => <span class="reel-word">{chapter.word}</span>)}
     </div>

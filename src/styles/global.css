@@ -305,30 +305,31 @@ a {
   flex: none;
 }
 
-.logo svg {
-  width: 40px;
-  height: 40px;
-  flex: none;
+.logo img {
+  display: block;
+  width: auto;
+  height: 42px;
 }
 
-.logo-name {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-display);
-  line-height: 1.05;
+/* Versione con scritta bianca quando il menu sta sopra una foto o sul fondo scuro. */
+.logo-light {
+  display: none !important;
 }
 
-.logo-name span:first-child {
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--sea);
+.site-header.is-clear .logo-color,
+.site-header.menu-open .logo-color {
+  display: none;
 }
 
-.logo-name span:last-child {
-  font-size: 22px;
-  letter-spacing: 0.02em;
-  color: var(--ink);
+.site-header.is-clear .logo-light,
+.site-header.menu-open .logo-light {
+  display: block !important;
+}
+
+@media (min-width: 768px) {
+  .logo img {
+    height: 52px;
+  }
 }
 
 .nav-toggle {
@@ -397,9 +398,7 @@ a {
   display: none;
 }
 
-.site-header.is-clear .logo-name span,
 .site-header.is-clear .nav-toggle,
-.site-header.menu-open .logo-name span,
 .site-header.menu-open .nav-toggle {
   color: #fff;
 }
@@ -515,8 +514,82 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 25, 76, 0.38) 0%, rgba(0, 25, 76, 0) 28%);
+  background:
+    linear-gradient(180deg, rgba(0, 25, 76, 0.38) 0%, rgba(0, 25, 76, 0) 28%),
+    linear-gradient(0deg, rgba(0, 25, 76, 0.62) 0%, rgba(0, 25, 76, 0) 52%);
   pointer-events: none;
+}
+
+/* Titolo grande sopra la foto, prima che la foto si ritiri */
+.opening-title {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 var(--gutter) 15svh;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.opening-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 16px rgba(0, 25, 76, 0.6);
+}
+
+.opening-word {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 19vw, 240px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 40px rgba(0, 25, 76, 0.35);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.scroll-cue svg {
+  animation: cue-bounce 1.8s var(--ease-ui) infinite;
+}
+
+@keyframes cue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue svg {
+    animation: none;
+  }
 }
 
 .intro {
@@ -534,6 +607,7 @@ a {
 .intro h1 .luna {
   color: var(--sea);
 }
+
 
 .intro .kicker {
   margin-bottom: 16px;
@@ -576,7 +650,7 @@ a {
   }
 
   .intro h1 {
-    font-size: clamp(48px, 5.2vw, 76px);
+    font-size: clamp(56px, 7vw, 104px);
   }
 
   .intro .lede {
@@ -3069,4 +3143,102 @@ a {
   .review-dialog {
     padding: 40px 24px 28px;
   }
+}
+
+/* Invito a scorrere nel reel dei capitoli */
+.reel-hint {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .reel.is-motion .reel-hint {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .reel.is-motion .reel-hint svg {
+    animation: cue-bounce 1.8s var(--ease-ui) infinite;
+  }
+}
+
+@media (min-width: 768px) {
+  .gallery.gallery-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ———— La piscina di sera: una foto a tutta larghezza con il testo sopra ———— */
+
+.night {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: min(86svh, 760px);
+  padding: 96px 0;
+  background: #050b18;
+  color: #fff;
+}
+
+.night-bg {
+  position: absolute;
+  inset: 0;
+  background: #050b18;
+}
+
+.night-bg img {
+  object-position: 50% 72%;
+}
+
+.night-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 11, 24, 0.66) 0%, rgba(5, 11, 24, 0.52) 50%, rgba(5, 11, 24, 0.66) 100%);
+}
+
+.night-copy {
+  position: relative;
+  text-shadow: 0 1px 24px rgba(5, 11, 24, 0.5);
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.night-copy .kicker {
+  color: var(--gold);
+}
+
+.night-copy h2 {
+  color: #fff;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 1;
+}
+
+.night-copy p:not(.kicker):not(.actions) {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  color: #e3ebfa;
+}
+
+.night-copy .actions {
+  margin-top: 12px;
+  justify-content: center;
 }
