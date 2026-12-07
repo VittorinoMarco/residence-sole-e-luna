@@ -3,7 +3,7 @@
 Aggiornare solo le righe che cambiano. Log in fondo.
 
 ## Fase attuale
-Branch `claude/redesign-sole-luna` pubblicato su Hostinger, dominio temporaneo `https://subtle-mediumaquamarine-buffalo-48.hostingersite.com/` (noindex). Il dominio del cliente non è collegato: DNS e posta non si toccano.
+Branch `claude/redesign-sole-luna` pubblicato su `https://www.residencesoleluna.it/`. Noindex tolto il 7/12: il sito può essere indicizzato. DNS della posta e record MX non toccati.
 
 ## Decisioni prese (19-22/11/2026)
 - Tipo: vetrina + richiesta preventivo. Obiettivo: raccogliere richieste e contatti.
@@ -57,3 +57,4 @@ nessuno
 - 2026-12-02 (2): animazioni anche da telefono (prima solo da 768px). Home: ingresso con zoom della foto e titolo che sale, foto che scorre piano e si arrotonda ai lati/sotto mentre si scorre, titolo che sfuma, intro che entra a scaglioni. Reel dei capitoli: foto in parallax e testo che sale. Fascia «Case vacanze» che si apre a riquadro arrotondato, hero interne con parallax, gruppo foto con scarto ridotto, parallax leggero sulle maschere. Servizi su telefono in righe con linee sottili e icona a sinistra, senza riquadri bianchi (più corte). Velo più scuro sulla fascia «Case vacanze». Solo transform, opacity e clip-path; spento con reduced-motion. Build e `test:links` ok, nessun overflow a 320 px su 7 pagine, desktop invariato.
 - 2026-12-02 (3): titolo unico «Soleluna» e animazioni da telefono pubblicati sull'anteprima Hostinger. Dominio del cliente e posta non toccati.
 - 2026-12-07: dipendenze aggiornate. Astro 5.18.2 non ha patch: la critica sull'ottimizzazione AVIF e le altre segnalazioni si chiudono solo da Astro 7.2.8. Installato Astro 7.4.14, sitemap 3.7.7. `npm audit` a zero. Build e `test:links` ok. Il sito resta statico: non ottimizza immagini caricate dai visitatori.
+- 2026-12-07 (2): tolto il noindex. Il dominio residencesoleluna.it serve già questo sito. Posta e MX non toccati.
