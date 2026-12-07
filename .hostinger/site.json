@@ -1,5 +1,6 @@
 {
-  "domain": "subtle-mediumaquamarine-buffalo-48.hostingersite.com",
+  "domain": "residencesoleluna.it",
   "username": "u411624353",
-  "type": "nodejs"
+  "type": "nodejs",
+  "entry": "server.mjs"
 }

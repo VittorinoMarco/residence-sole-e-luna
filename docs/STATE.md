@@ -25,7 +25,7 @@ Branch `claude/redesign-sole-luna` pubblicato su `https://www.residencesoleluna.
 ## Prossimo passo
 1. Marco guarda `https://subtle-mediumaquamarine-buffalo-48.hostingersite.com/` e dice cosa cambiare.
 2. Quando arrivano i dati del dominio del cliente: `stagingNoindex` a false in `src/data/site.ts`, nuova build, poi collegare il dominio. Non toccare MX, SPF, DKIM, DMARC.
-3. Ancora dal cliente: foto originali, testi mancanti, consenso recensioni, endpoint del form, coordinate mappa, URL Facebook di Point Break, ID GTM/GA4, www o apex.
+3. Ancora dal cliente: foto originali, testi mancanti, consenso recensioni, conferma che il preventivo arriva in casella, coordinate mappa, URL Facebook di Point Break, ID GTM/GA4, www o apex.
 4. Prima del go-live: ricontrollare `redirect.csv` con Search Console.
 
 ## Skill caricate
@@ -58,3 +58,4 @@ nessuno
 - 2026-12-02 (3): titolo unico «Soleluna» e animazioni da telefono pubblicati sull'anteprima Hostinger. Dominio del cliente e posta non toccati.
 - 2026-12-07: dipendenze aggiornate. Astro 5.18.2 non ha patch: la critica sull'ottimizzazione AVIF e le altre segnalazioni si chiudono solo da Astro 7.2.8. Installato Astro 7.4.14, sitemap 3.7.7. `npm audit` a zero. Build e `test:links` ok. Il sito resta statico: non ottimizza immagini caricate dai visitatori.
 - 2026-12-07 (2): tolto il noindex. Il dominio residencesoleluna.it serve già questo sito. Posta e MX non toccati.
+- 2026-12-07 (3): il form invia il preventivo con Resend a info@residencesoleluna.it. La chiave resta nella variabile `EMAIL_PROVIDER_API_KEY` su Hostinger, non nel codice. Mittente noreply@residencesoleluna.it, risposta all’email di chi scrive.
