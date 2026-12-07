@@ -10,3 +10,4 @@
 2026-11-28 | recensioni | src/components/Reviews.astro | Dicono di noi in home e residence, testi dal sito attuale, senza stelle
 2026-12-02 | logo e piscina | public/ src/pages/index.astro | logo del cliente, foto piscina nuove, apertura Soleluna
 2026-12-02 | motion telefono | src/scripts/home-motion.ts | titolo unico Soleluna, animazioni anche sotto i 768px
+2026-12-07 | dipendenze | package.json | Astro 7.4.14, audit npm a zero

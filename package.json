@@ -9,10 +9,10 @@
     "test:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/be-vietnam-pro": "^5.2.6",
     "@fontsource/tenor-sans": "^5.2.6",
-    "astro": "^5.15.0",
+    "astro": "^7.4.14",
     "gsap": "^3.13.0"
   }
 }
